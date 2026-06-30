@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Core Dashboard Card Styling */
+.glass-card {
+  background: rgba(17, 19, 25, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
