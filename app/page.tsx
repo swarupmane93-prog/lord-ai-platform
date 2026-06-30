@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useUser, UserButton } from "@clerk/nextjs";
+// HACKATHON BYPASS: Commented out Clerk import to disable login requirement
+// import { useUser, UserButton } from "@clerk/nextjs";
 import { 
   FileText, 
   Briefcase, 
@@ -23,7 +24,8 @@ interface ChatMessage {
 }
 
 export default function Dashboard() {
-  const { user } = useUser();
+  // HACKATHON BYPASS: Commented out to prevent Clerk from checking auth status
+  // const { user } = useUser();
 
   const [chatInput, setChatInput] = useState<string>('');
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -101,7 +103,8 @@ export default function Dashboard() {
             <span className="text-[10px] text-white/40 font-mono tracking-wider">• Candidate Portal</span>
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-extralight tracking-tight text-white leading-tight">
-            Welcome back, <span className="text-[#f2ca50] font-bold">{user?.firstName || "Leader"}</span>
+            {/* HACKATHON BYPASS: Hardcoded "Leader" instead of user.firstName */}
+            Welcome back, <span className="text-[#f2ca50] font-bold">Leader</span>
           </h1>
           <p className="font-display text-lg md:text-xl text-white/50 font-light mt-1.5">
             Your AI Academic &amp; Career Placement Ecosystem
@@ -109,8 +112,8 @@ export default function Dashboard() {
         </div>
         
         <div className="bg-white/5 p-2 rounded-full border border-white/10 hover:border-[#f2ca50]/50 transition-all">
-          {/* Removed the deprecated afterSignOutUrl prop */}
-          <UserButton />
+          {/* HACKATHON BYPASS: Commented out UserButton */}
+          {/* <UserButton /> */}
         </div>
       </div>
 
